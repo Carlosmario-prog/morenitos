@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Meses a tu lado ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+}
+
+/* --- REPRODUCTOR DE MÚSICA --- */
+.audio-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 3000;
+    background: rgba(255, 107, 129, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 107, 129, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.audio-container span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #ff6b81;
+}
+
+audio {
+    height: 30px;
+    width: 200px;
+    outline: none;
+}
+
+/* Corazones animados */
+@keyframes falling {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+.heart {
+    position: fixed;
+    color: #ff6b81;
+    font-size: 20px;
+    user-select: none;
+    z-index: 1000;
+    animation: falling linear infinite;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.slide img {
+    max-width: 80%;
+    max-height: 55%;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 40px rgba(255, 107, 129, 0.5);
+    animation: zoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+.text {
+    font-size: 22px;
+    max-width: 850px;
+    line-height: 1.8;
+    min-height: 90px;
+    font-style: italic;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.controls {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    z-index: 2000;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 107, 129, 0.8);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+button:hover { background: #ff4757; transform: scale(1.1); }
+
+.progress-container {
+    width: 50%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    margin: 15px auto;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, #ff6b81, #ff4757);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.letter-box {
+    display: none;
+    margin-top: 20px;
+    padding: 30px;
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,107,129,0.3);
+    border-radius: 20px;
+    max-width: 600px;
+    font-size: 19px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="audio-container">
+    <span>🎵 Nuestra canción</span>
+    <audio id="music" controls autoplay loop>
+        <source src="Reik Maluma - Perfecta Vi.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+</div>
+
+<div class="slide">
+    <img src="lv_0_20260321082458.jpg">
+    <div class="text" data-text="Mas de tres años de historias y hoy, cuatro meses siendo el dueño de tu corazón. ❤️"></div>
+</div>
+
+<div class="slide">
+    <img src="IMG-20250422-WA0020.jpg">
+    <div class="text" data-text="Quién diría que aquel primer beso en mi último día en el colegio sería el inicio de nuestro 'para siempre'. ✨"></div>
+</div>
+
+<div class="slide">
+    <img src="IMG-20250808-WA0010(1).jpg">
+    <div class="text" data-text="Aprendí que tu voz es el único refugio que necesito cuando el mundo parece volverse ruidoso."></div>
+</div>
+
+<div class="slide">
+    <img src="20250727_214827.jpg">
+    <div class="text" data-text="La distancia podrá separar nuestros cuerpos, pero jamás podrá silenciar lo que nuestras almas se gritan."></div>
+</div>
+
+<div class="slide">
+    <img src="IMG-20250728-WA0015.jpg">
+    <div class="text" data-text="En cada partida, en cada mensaje y en cada silencio, descubro que eres mi lugar favorito en el mundo."></div>
+</div>
+
+<div class="slide">
+    <img src="Imagen de WhatsApp 2025-04-22 a las 20.19.05_9ff29c73.jpg">
+    <div class="text" data-text="Hoy celebramos 4 meses de complicidad, de ser equipo y de transformar la espera en esperanza."></div>
+</div>
+
+<div class="slide">
+    <img src="IMG-20260102-WA0007.jpg">
+    <div class="text" data-text="Cada segundo cuenta mientras espero el día en que el cielo sea testigo de nuestro reencuentro. ✈️"></div>
+</div>
+
+<div class="slide">
+    <img src="IMG-20260102-WA0021.jpg">
+    <div class="text" data-text="Gracias por elegirme cada día, por ser mi paz y mi presente favorito. Feliz aniversario, mi amor. 🩵❤️"></div>
+</div>
+
+<div class="slide">
+    <div class="text" data-text="Hay un secreto guardado para ti en esta carta... 💌"></div>
+    <button onclick="openLetter()">Leer mi confesión</button>
+    <div class="letter-box" id="letter">
+        <p id="letterText"></p>
+    </div>
+</div>
+
+<div class="controls">
+    <button onclick="prevSlide()">Anterior</button>
+    <button onclick="nextSlide()">Siguiente</button>
+    <div class="progress-container" onclick="setProgress(event)">
+        <div class="progress" id="progress"></div>
+    </div>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+const music = document.getElementById("music");
+const progress = document.getElementById("progress");
+
+// Intentar reproducir automáticamente (muchos navegadores bloquean el autoplay sin interacción)
+document.addEventListener('click', function() {
+    music.play();
+}, { once: true });
+
+function typeWriter(element, text, speed = 45){
+    element.textContent = "";
+    let i = 0;
+    function typing(){
+        if(i < text.length){
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+function showSlide(index) {
+    slides.forEach(s => s.style.display = "none");
+    let slide = slides[index];
+    slide.style.display = "flex";
+
+    let textElement = slide.querySelector(".text");
+    if(textElement){
+        let content = textElement.getAttribute("data-text");
+        typeWriter(textElement, content);
+    }
+    updateProgress();
+}
+
+function nextSlide() {
+    if(current < slides.length - 1){
+        current++;
+        showSlide(current);
+    }
+}
+
+function prevSlide() {
+    if(current > 0){
+        current--;
+        showSlide(current);
+    }
+}
+
+function updateProgress(){
+    let percent = (current / (slides.length - 1)) * 100;
+    progress.style.width = percent + "%";
+}
+
+function setProgress(e){
+    const width = e.currentTarget.clientWidth;
+    const clickX = e.offsetX;
+    current = Math.floor((clickX / width) * slides.length);
+    if(current >= slides.length) current = slides.length - 1;
+    showSlide(current);
+}
+
+function openLetter(){
+    document.getElementById("letter").style.display = "block";
+    let text = "Cuatro meses son solo el suspiro inicial de lo que quiero vivir contigo. No importa cuántas ciudades nos separen hoy, mi corazón siempre encuentra el camino de regreso a ti. Eres mi victoria más grande y mi motivo más dulce para soñar. Gracias por estos 120 días de pura felicidad. Te amo hoy más que ayer mi morenita 🥰🩵.";
+    typeWriter(document.getElementById("letterText"), text, 40);
+}
+
+function crearCorazon() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(crearCorazon, 400);
+
+document.addEventListener("keydown", (e) => {
+    if(e.key === "ArrowRight") nextSlide();
+    if(e.key === "ArrowLeft") prevSlide();
+});
+
+showSlide(current);
+</script>
+
+</body>
+</html>
